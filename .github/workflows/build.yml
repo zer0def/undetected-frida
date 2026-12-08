@@ -17,6 +17,7 @@ jobs:
 
         frida_version="$(curl -fs https://api.github.com/repos/frida/frida/releases | jq -r .[].tag_name | sort -nr | head -n1)"
         frida_version="$(curl -fs https://api.github.com/repos/frida/frida/releases/latest | jq -r .tag_name)"
+        frida_version="$(curl -fs https://api.github.com/repos/frida/frida/tags | jq -r .[].name | sort -rn | head -n1)"
         echo "FRIDA_VERSION=${frida_version}" >> "${GITHUB_OUTPUT}"  # gh env?
 
         release_exists=0
